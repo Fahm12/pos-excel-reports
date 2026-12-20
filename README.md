@@ -124,6 +124,16 @@ Column names are matched through alias lists in `pos_reports/reader.py` (`COLUMN
 - `--purchases` is optional. Without it the `المشتريات` sheet says so instead of showing zeros.
 - Items file needs a code or name plus a balance column; the unit price is used only for the estimated balance value.
 
+## What it does not do
+
+It reads the export layouts it knows: a title block, a header row, the lines, a totals row. If your POS writes different column names, they go into the alias list in `pos_reports/reader.py`. It does not guess a column it has never seen.
+
+The verification block compares the recomputed total against the totals row in the same file. It does not tell you whether the export itself is complete, or whether the invoices behind it were entered correctly.
+
+It stops at the workbook. Nothing is posted to an accounting system or a database.
+
+The sample data is one distributor's exports. The tests assert the numbers above on those files, not on every POS in the market.
+
 ## Arabic-Indic digits
 
 Cell numbers stay real numbers so they can be summed. Whether Excel draws them as `123` or `١٢٣` is a Windows/Excel setting ("Use native digits"), not a property of the file, so no number format can force it. That is why `--arabic-digits` writes a separate text-only print copy instead of changing the data sheets.
